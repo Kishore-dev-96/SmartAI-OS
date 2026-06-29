@@ -227,7 +227,7 @@ SmartAI-OS/
 ## Clone Repository
 
 ```
-git clone https://github.com/yourusername/SmartAI-OS.git
+[git clone https://github.com/Kishore-dev-96/SmartAI-OS
 ```
 
 ---
