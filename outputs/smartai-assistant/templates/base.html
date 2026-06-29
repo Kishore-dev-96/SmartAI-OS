@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SmartAI Assistant is an AI productivity workspace for learning, research, coding, career preparation, writing, translation, and knowledge organization.">
+    <title>{% block title %}SmartAI Assistant{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader-mark">S</div>
+      <div class="neural-loader" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p>Loading Workspace...</p>
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <script>
+      window.firebaseConfig = {{ firebase_config | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

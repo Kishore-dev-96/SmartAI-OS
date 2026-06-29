@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SmartAI Assistant{% endblock %}
+{% block body_class %}app-page dashboard-page{% endblock %}
+{% block content %}
+{% include "partials/app_shell.html" %}
+<main class="app-main">
+  <section class="dashboard-hero reveal">
+    <div>
+      <span class="overline" data-greeting>Good Day</span>
+      <h1>Welcome back, {{ user.name.split()[0] }}.</h1>
+      <p>Choose a workspace and continue where your thinking left off.</p>
+    </div>
+    <a class="primary-button" href="{{ url_for('chat.chat_page') }}">New Workspace</a>
+  </section>
+
+  <section class="calm-actions reveal" aria-label="SmartAI workspaces">
+    <a class="calm-card tint-blue" href="{{ url_for('chat.chat_page') }}?workspace=research"><span>R</span><strong>Research</strong><small>Organize sources and ideas.</small></a>
+    <a class="calm-card tint-cyan" href="{{ url_for('chat.chat_page') }}?workspace=coding"><span>C</span><strong>Code</strong><small>Debug, explain and build.</small></a>
+    <a class="calm-card tint-purple" href="{{ url_for('chat.chat_page') }}?workspace=resume"><span>CV</span><strong>Resume</strong><small>Polish career material.</small></a>
+    <a class="calm-card tint-gray" href="{{ url_for('chat.chat_page') }}?workspace=interview"><span>I</span><strong>Interview</strong><small>Practice with feedback.</small></a>
+  </section>
+
+  <section class="dashboard-focus reveal">
+    <div class="focus-copy">
+      <span class="overline">Today</span>
+      <h2>{{ stats.conversation_count }} conversations, {{ stats.message_count }} messages</h2>
+      <p>Your most used workspace is {{ stats.favorite_workspace }}. Keep the session light: open one thread, finish one useful outcome.</p>
+    </div>
+    <div class="compact-history">
+      <div class="section-row">
+        <h2>Recent work</h2>
+        <a href="{{ url_for('chat.chat_page') }}">View all</a>
+      </div>
+      <div class="history-list">
+        {% for item in conversations %}
+          <a href="{{ url_for('chat.chat_page') }}?conversation_id={{ item.id }}">
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.workspace.title() }} | {{ item.updated_at.strftime("%b %d") }}</span>
+          </a>
+        {% else %}
+          <p class="muted">Your recent conversations will appear here.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

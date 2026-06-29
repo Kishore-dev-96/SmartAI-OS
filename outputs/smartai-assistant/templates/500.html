@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Repairing Workspace - SmartAI Assistant{% endblock %}
+{% block body_class %}error-page{% endblock %}
+{% block content %}
+<main class="error-state">
+  <div class="brand"><span class="brand-mark">S</span><span>SmartAI</span></div>
+  <h1>SmartAI is repairing the workspace.</h1>
+  <p>Something unexpected happened. The error has been logged for review.</p>
+  <a class="primary-button" href="{{ url_for('dashboard.dashboard') }}">Open Dashboard</a>
+</main>
+{% endblock %}

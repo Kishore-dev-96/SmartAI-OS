@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}AI Workspace - SmartAI Assistant{% endblock %}
+{% block body_class %}app-page chat-page{% endblock %}
+{% block content %}
+{% include "partials/app_shell.html" %}
+<main class="chat-shell" data-active-conversation="{{ active_conversation.id if active_conversation else '' }}">
+  <section class="chat-canvas">
+    <div class="chat-toolbar">
+      <button class="icon-button menu-toggle chat-menu-button" data-sidebar-toggle type="button" aria-label="Open navigation">Menu</button>
+      <div class="workspace-tabs" role="tablist" aria-label="AI workspace">
+        {% for workspace in workspaces %}
+          <button data-workspace="{{ workspace.key }}"><span>{{ workspace.badge[:2] }}</span>{{ workspace.name.replace(" Studio", "").replace(" Coach", "") }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <section class="history-popover" id="historyPopover" hidden>
+      <label class="history-search"><input id="conversationSearch" placeholder="Search conversations..."></label>
+      <div class="history-list compact" id="conversationList">
+        {% for item in conversations %}
+        <button class="history-row" data-load-conversation="{{ item.id }}">
+          <span class="pin-dot">{{ "P" if item.is_pinned else "" }}</span>
+          <span><strong>{{ item.title }}</strong><small>{{ item.workspace.title() }}</small></span>
+          <time>{{ item.updated_at.strftime("%H:%M") }}</time>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="messages" id="messages">
+    {% if active_conversation %}
+      {% for message in active_conversation.messages %}
+      <article class="message {{ message.sender }}">
+        <div class="message-meta"><span>{{ "You" if message.sender == "user" else "SmartAI" }}</span><time>{{ message.timestamp.strftime("%H:%M") }}</time></div>
+        <div class="message-body">{{ message.html|safe if message.html else message.message }}</div>
+      </article>
+      {% endfor %}
+    {% else %}
+      <section class="chat-welcome">
+        <span class="overline" data-greeting>Good Day</span>
+        <h1>Welcome back, {{ user.name.split()[0] }}</h1>
+        <p>How can SmartAI help you today?</p>
+        <div class="quick-action-grid">
+          <button class="quick-action tint-blue" data-workspace-short="research" data-prompt="Research this topic and organize the key points."><span>R</span><strong>Research</strong><small>Explore a topic clearly.</small></button>
+          <button class="quick-action tint-cyan" data-workspace-short="coding" data-prompt="Help me write and improve code."><span>C</span><strong>Code</strong><small>Build, debug, explain.</small></button>
+          <button class="quick-action tint-purple" data-workspace-short="resume" data-prompt="Improve my resume for an internship or job."><span>CV</span><strong>Resume</strong><small>Sharpen career impact.</small></button>
+          <button class="quick-action tint-gray" data-workspace-short="interview" data-prompt="Run a mock interview and give feedback."><span>I</span><strong>Interview</strong><small>Practice with structure.</small></button>
+          <button class="quick-action tint-cyan" data-workspace-short="translation" data-prompt="Translate and improve this text."><span>T</span><strong>Translate</strong><small>Rewrite with clarity.</small></button>
+          <button class="quick-action tint-blue" data-workspace-short="general" data-prompt="Summarize this content into useful notes."><span>S</span><strong>Summarize</strong><small>Turn text into notes.</small></button>
+        </div>
+      </section>
+    {% endif %}
+    </div>
+
+    <form class="composer floating-composer" id="chatForm">
+      <input type="file" id="fileUpload" hidden accept=".pdf,.txt,.docx,.csv,.png,.jpg,.jpeg">
+      <button class="round-tool" type="button" data-upload-trigger aria-label="Attach file">Attach</button>
+      <textarea id="messageInput" rows="1" placeholder="Ask anything or type '/' for AI tools..."></textarea>
+      <button class="round-tool" type="button" data-voice-input aria-label="Voice input using browser speech recognition">Voice</button>
+      <button class="send-button" type="submit" aria-label="Send message">Send</button>
+    </form>
+  </section>
+
+  <aside class="assistant-panel" id="assistantPanel" aria-label="Assistant panel" hidden>
+    <div class="assistant-panel-head">
+      <strong>Assistant Panel</strong>
+      <button class="quiet-button" type="button" data-assistant-close>Close</button>
+    </div>
+    <section>
+      <h2>Conversation Summary</h2>
+      <p id="conversationSummary">{{ active_conversation.summary.summary if active_conversation and active_conversation.summary else "Start a conversation and SmartAI will organize the useful context here." }}</p>
+    </section>
+    <section>
+      <h2>Pinned Notes</h2>
+      <p class="muted">Pinned ideas and saved snippets will appear here.</p>
+    </section>
+    <section>
+      <h2>Related Prompts</h2>
+      <div class="suggestion-list" id="smartSuggestions">
+        <button>Explain simply</button>
+        <button>Show example</button>
+        <button>Make a checklist</button>
+      </div>
+    </section>
+    <section>
+      <h2>References</h2>
+      <p class="muted">Live search and uploaded document references appear after use.</p>
+    </section>
+    <section>
+      <h2>Actions</h2>
+      <div class="button-grid">
+        <button class="secondary-button" data-pin-current>Pin</button>
+        <button class="secondary-button" data-favorite-current>Favorite</button>
+        <button class="secondary-button" data-export-current="markdown">Markdown</button>
+        <button class="secondary-button" data-export-current="text">Text</button>
+      </div>
+    </section>
+  </aside>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

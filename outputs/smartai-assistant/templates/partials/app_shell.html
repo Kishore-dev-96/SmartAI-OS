@@ -1,0 +1,40 @@
+<aside class="app-sidebar" id="appSidebar">
+  <a class="brand app-brand" href="{{ url_for('dashboard.dashboard') }}" aria-label="SmartAI dashboard">
+    <span class="brand-mark">S</span>
+    <span class="brand-word">SmartAI</span>
+  </a>
+  <nav class="side-nav" aria-label="Workspace navigation">
+    <a href="{{ url_for('dashboard.dashboard') }}"><span class="nav-icon">D</span><span>Dashboard</span></a>
+    <a href="{{ url_for('chat.chat_page') }}"><span class="nav-icon">N</span><span>New Chat</span></a>
+    <a href="{{ url_for('chat.chat_page') }}#history" data-sidebar-history><span class="nav-icon">R</span><span>Recent Conversations</span></a>
+    <a href="{{ url_for('chat.chat_page') }}#favorites" data-sidebar-favorites><span class="nav-icon">F</span><span>Favorites</span></a>
+    <a href="{{ url_for('chat.chat_page') }}?workspace=research"><span class="nav-icon">RS</span><span>Research Workspace</span></a>
+    <a href="{{ url_for('chat.chat_page') }}?workspace=coding"><span class="nav-icon">C</span><span>Coding Workspace</span></a>
+    <a href="{{ url_for('chat.chat_page') }}?workspace=resume"><span class="nav-icon">CV</span><span>Resume Builder</span></a>
+    <a href="{{ url_for('chat.chat_page') }}?workspace=interview"><span class="nav-icon">I</span><span>Interview Coach</span></a>
+    <a href="{{ url_for('chat.chat_page') }}?workspace=translation"><span class="nav-icon">D</span><span>Documents</span></a>
+    <a href="{{ url_for('chat.chat_page') }}#assistant" data-sidebar-assistant><span class="nav-icon">A</span><span>Assistant</span></a>
+    <a href="{{ url_for('settings.settings') }}"><span class="nav-icon">S</span><span>Settings</span></a>
+  </nav>
+  <button class="sidebar-logout" data-logout><span class="nav-icon">O</span><span>Logout</span></button>
+</aside>
+
+<header class="app-topbar">
+  <button class="icon-button menu-toggle" data-sidebar-toggle aria-label="Open navigation">Menu</button>
+  <strong class="workspace-name">{% block topbar_workspace %}SmartAI Workspace{% endblock %}</strong>
+  <label class="global-search">
+    <span class="search-icon">Search</span>
+    <input type="search" placeholder="Search SmartAI...">
+  </label>
+  <div class="topbar-actions">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+    <button class="icon-button" aria-label="Notifications">Alerts</button>
+    <a class="avatar-link" href="{{ url_for('profile.profile') }}">
+      {% if user.photo %}
+        <img src="{{ user.photo }}" alt="{{ user.name }}">
+      {% else %}
+        <span>{{ user.name[:1] }}</span>
+      {% endif %}
+    </a>
+  </div>
+</header>

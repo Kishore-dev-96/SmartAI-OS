@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Settings - SmartAI Assistant{% endblock %}
+{% block body_class %}app-page{% endblock %}
+{% block content %}
+{% include "partials/app_shell.html" %}
+<main class="app-main narrow">
+  <section class="panel">
+    <div class="panel-head"><h1>Settings</h1><span class="badge">Private Workspace</span></div>
+    <form class="settings-form" id="settingsForm">
+      <label>Theme
+        <select name="theme">
+          {% for theme in ["system","light","dark"] %}
+          <option value="{{ theme }}" {% if user.settings and user.settings.theme == theme %}selected{% endif %}>{{ theme.title() }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Language
+        <select name="language">
+          {% for language in ["English","Hindi","Telugu","Tamil"] %}
+          <option {% if user.settings and user.settings.language == language %}selected{% endif %}>{{ language }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Font Size
+        <select name="font_size">
+          {% for size in ["Small","Medium","Large"] %}
+          <option {% if user.settings and user.settings.font_size == size %}selected{% endif %}>{{ size }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="checkbox-row"><input name="notifications" type="checkbox" {% if not user.settings or user.settings.notifications %}checked{% endif %}> Enable notifications</label>
+      <button class="primary-button" type="submit">Save Settings</button>
+    </form>
+  </section>
+  <section class="settings-grid">
+    <article class="panel"><h2>Privacy</h2><p>Download data, delete conversations, and manage account choices from one place.</p></article>
+    <article class="panel"><h2>Security</h2><p>Firebase handles passwords. Google credentials are never stored by SmartAI.</p></article>
+  </section>
+</main>
+{% endblock %}

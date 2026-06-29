@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Unknown Knowledge - SmartAI Assistant{% endblock %}
+{% block body_class %}error-page{% endblock %}
+{% block content %}
+<main class="error-state">
+  <div class="brand"><span class="brand-mark">S</span><span>SmartAI</span></div>
+  <h1>Looks like you're exploring unknown knowledge.</h1>
+  <p>The page you requested is not in this workspace.</p>
+  <a class="primary-button" href="{{ url_for('main.landing') }}">Return Home</a>
+</main>
+{% endblock %}

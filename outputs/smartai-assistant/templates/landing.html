@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}SmartAI Assistant - Think Better. Learn Faster. Create Smarter.{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block content %}
+<header class="site-nav" id="siteNav">
+  <a class="brand" href="/">
+    <span class="brand-mark">S</span>
+    <span>SmartAI</span>
+  </a>
+  <button class="icon-button nav-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#home" class="active">Home</a>
+    <a href="#features">Features</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="nav-actions" id="navActions">
+    <button class="icon-button" data-theme-toggle aria-label="Toggle theme">Theme</button>
+    <a class="text-link" href="{{ url_for('main.login') }}">Login</a>
+    <a class="primary-button" href="{{ url_for('main.signup') }}">Get Started</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero-section reveal">
+    <div class="hero-copy">
+      <span class="overline">AI productivity workspace</span>
+      <h1>AI That Learns With You.</h1>
+      <p>SmartAI helps students, developers and job seekers research, code, prepare, write and continue important work without losing context.</p>
+      <div class="hero-actions">
+        <a class="primary-button large" href="{{ url_for('main.signup') }}">Start Free</a>
+        <a class="secondary-button large" href="{{ url_for('main.login') }}">Sign In</a>
+      </div>
+    </div>
+    <div class="workspace-visual" aria-label="SmartAI workspace preview">
+      <div class="visual-topline">
+        <span>Workspace</span>
+        <strong>Focused</strong>
+      </div>
+      <div class="minimal-preview">
+        <div class="preview-message ai">Research summary organized into notes.</div>
+        <div class="preview-message user">Turn this into an interview plan.</div>
+        <div class="preview-message ai">Plan, practice prompts and next steps ready.</div>
+      </div>
+      <div class="thinking-strip"><span></span><span></span><span></span> Context saved for later</div>
+    </div>
+  </section>
+
+  <section class="stats-grid reveal" aria-label="SmartAI highlights">
+    <div><strong>8</strong><span>Focused workspaces</span></div>
+    <div><strong>1</strong><span>Clean AI canvas</span></div>
+    <div><strong>24/7</strong><span>Study and career help</span></div>
+    <div><strong>Secure</strong><span>Firebase authentication</span></div>
+  </section>
+
+  <section class="section-block reveal" id="features">
+    <div class="section-heading">
+      <span class="overline">Why SmartAI?</span>
+      <h2>One calm place to think, learn and create.</h2>
+    </div>
+    <div class="story-grid slim">
+      <article><h3>Memory</h3><p>Conversations become searchable context, summaries and pinned knowledge.</p></article>
+      <article><h3>Workspaces</h3><p>Research, coding, resume and interview modes guide the AI response style.</p></article>
+      <article><h3>Clarity</h3><p>Readable markdown, code blocks, tables and action prompts keep work moving.</p></article>
+    </div>
+  </section>
+
+  <section class="section-block reveal" id="solutions">
+    <div class="section-heading">
+      <span class="overline">Solutions</span>
+      <h2>Start with the outcome you need.</h2>
+    </div>
+    <div class="calm-actions">
+      <a class="calm-card tint-blue" href="{{ url_for('chat.chat_page') }}?workspace=research"><span>R</span><strong>Research</strong><small>Understand topics faster.</small></a>
+      <a class="calm-card tint-cyan" href="{{ url_for('chat.chat_page') }}?workspace=coding"><span>C</span><strong>Code</strong><small>Explain and improve programs.</small></a>
+      <a class="calm-card tint-purple" href="{{ url_for('chat.chat_page') }}?workspace=resume"><span>CV</span><strong>Resume</strong><small>Improve career documents.</small></a>
+      <a class="calm-card tint-gray" href="{{ url_for('chat.chat_page') }}?workspace=interview"><span>I</span><strong>Interview</strong><small>Practice with feedback.</small></a>
+    </div>
+  </section>
+
+  <section class="section-block reveal" id="about">
+    <div class="section-heading compact">
+      <span class="overline">Product promise</span>
+      <h2>Not a chatbot clone. A lightweight AI operating system for daily work.</h2>
+    </div>
+    <div class="workflow-line">
+      <span>Ask</span><span>Understand</span><span>Reason</span><span>Format</span><span>Save</span><span>Continue</span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="brand"><span class="brand-mark">S</span><span>SmartAI</span></div>
+  <p>Think Better. Learn Faster. Create Smarter.</p>
+  <div class="footer-links"><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="{{ url_for('main.signup') }}">Get Started</a></div>
+</footer>
+{% endblock %}
